@@ -6,7 +6,7 @@ MenpoDetect is a Python package designed to make object detection, in particular
 face detection, simple. MenpoDetect relies on the core package of Menpo, and
 thus the output of MenpoDetect is always assumed to be Menpo core types. If you
 aren't sure what Menpo is, please take a look over at
-`Menpo.org <http://www.menpo.org/>`_.
+`menpo.github.io <https://menpo.github.io/>`_.
 
 A short example is often more illustrative than a verbose explanation. Let's
 assume that you want to load a set of images and that we want to detect

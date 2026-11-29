@@ -9,7 +9,7 @@ description = "Object detection for Menpo"
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE.txt", "AUTHORS.txt"]
-authors = [{ name = "The Menpo Development Team", email = "hello@menpo.org" }]
+authors = [{ name = "The Menpo Development Team" }]
 requires-python = ">=3.10"
 dependencies = ["menpo>=0.12"]
 
@@ -20,7 +20,7 @@ opencv = ["opencv-contrib-python-headless>=4.5"]  # menpodetect.opencv (Haar cas
 dlib = ["dlib"]                      # menpodetect.dlib (frontal face detector and training)
 
 [project.urls]
-Homepage = "https://www.menpo.org"
+Homepage = "https://menpo.github.io"
 Source = "https://github.com/menpo/menpodetect"
 Documentation = "https://menpodetect.readthedocs.io/en/stable/"
 

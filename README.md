@@ -11,7 +11,7 @@
 
 menpodetect - Simple object detection
 =====================================
-Simple object detection within the [Menpo Project](http://www.menpo.org/). We do not attempt
+Simple object detection within the [Menpo Project](https://menpo.github.io/). We do not attempt
 to implement novel techniques, but instead wrap existing projects so that they
 integrate nicely with Menpo. At the moment the current libraries are wrapped:
 

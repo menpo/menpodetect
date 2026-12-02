@@ -13,7 +13,7 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       # menpo's types are on master until 0.13 is released: check against them
-      - run: uv pip install --reinstall --no-deps "menpo @ git+https://github.com/menpo/menpo@master"
+      - run: uv pip install --no-cache --reinstall --no-deps "menpo @ git+https://github.com/menpo/menpo@master"
       - run: uv run --no-sync mypy
 
   test:

@@ -1,9 +1,19 @@
-from __future__ import division
+from __future__ import annotations
+
+from collections.abc import Callable, Sequence
+from typing import Any
+
 import numpy as np
+from menpo.image import Image
+from menpo.shape import PointDirectedGraph
 from menpo.transform import UniformScale
+from numpy.typing import NDArray
+
+#: what a detector callable is given (a ``uint8`` array, with or without channels at the back) and finds
+DetectorCallable = Callable[[NDArray[Any]], Sequence[PointDirectedGraph]]
 
 
-def _greyscale(image):
+def _greyscale(image: Image) -> Image:
     r"""
     Convert image to greyscale if needed. If the image has more than 3 channels,
     then the average greyscale is taken. A copy of the image as greyscale is
@@ -30,7 +40,7 @@ def _greyscale(image):
     return image
 
 
-def menpo_image_to_uint8(image, channels_at_back=True):
+def menpo_image_to_uint8(image: Image, channels_at_back: bool = True) -> NDArray[Any]:
     r"""
     Return the given image as a uint8 array. This is a copy of the image.
 
@@ -66,13 +76,13 @@ def menpo_image_to_uint8(image, channels_at_back=True):
 
 
 def detect(
-    detector_callable,
-    image,
-    greyscale=True,
-    image_diagonal=None,
-    group_prefix="object",
-    channels_at_back=True,
-):
+    detector_callable: DetectorCallable,
+    image: Image,
+    greyscale: bool = True,
+    image_diagonal: float | None = None,
+    group_prefix: str = "object",
+    channels_at_back: bool = True,
+) -> list[PointDirectedGraph]:
     r"""
     Apply the general detection framework.
 
@@ -120,8 +130,10 @@ def detect(
         scale_factor = image_diagonal / image.diagonal()
         d_image = d_image.rescale(scale_factor)
 
-    pcs = detector_callable(
-        menpo_image_to_uint8(d_image, channels_at_back=channels_at_back)
+    pcs = list(
+        detector_callable(
+            menpo_image_to_uint8(d_image, channels_at_back=channels_at_back)
+        )
     )
 
     if image_diagonal is not None:

@@ -19,11 +19,18 @@ be loaded (OpenCV without ``libGL``, for example), it says so instead of calling
 missing. Importing ``menpodetect`` itself still works without the libraries, and
 a name that is not one of the detectors is still an ``AttributeError``.
 
+**Type annotations.** Every function is annotated and ``mypy`` (``disallow_untyped_defs``) runs in CI, against the
+types of Menpo 0.13. ``detect`` and the detectors give back a ``list`` of ``PointDirectedGraph``, and
+``MissingExtraError`` and ``names_of_a_missing_library`` are typed. The ``from __future__ import division`` lines
+(Python 2) are gone.
+
 Github Pull Requests
 ....................
+- `#29`_ Annotate every function and check the types in CI (@patricksnape)
 - `#26`_ Say which extra to install when OpenCV or dlib cannot be imported (@patricksnape)
 
 .. _#26: https://github.com/menpo/menpodetect/pull/26
+.. _#29: https://github.com/menpo/menpodetect/pull/29
 
 0.7.1 (2026/11/19)
 ------------------

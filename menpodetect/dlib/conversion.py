@@ -1,8 +1,10 @@
+from __future__ import annotations
+
 import dlib
-from menpo.shape import bounding_box
+from menpo.shape import PointDirectedGraph, bounding_box
 
 
-def rect_to_pointgraph(rect):
+def rect_to_pointgraph(rect: dlib.rectangle) -> PointDirectedGraph:
     r"""
     Convert a dlib.rect to a menpo.shape.PointDirectedGraph.
     This enforces a particular point ordering.
@@ -20,7 +22,7 @@ def rect_to_pointgraph(rect):
     return bounding_box((rect.top(), rect.left()), (rect.bottom(), rect.right()))
 
 
-def pointgraph_to_rect(pg):
+def pointgraph_to_rect(pg: PointDirectedGraph) -> dlib.rectangle:
     r"""
     Convert a `menpo.shape.PointCloud` to a `dlib.rect`.
 

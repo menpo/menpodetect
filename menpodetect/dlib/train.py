@@ -1,3 +1,10 @@
+from __future__ import annotations
+
+from collections.abc import Sequence
+from typing import Any
+
+from menpo.image import Image
+
 from menpodetect._optional import MissingExtraError
 
 try:
@@ -10,14 +17,14 @@ from .conversion import pointgraph_to_rect
 
 
 def train_dlib_detector(
-    images,
-    epsilon=0.01,
-    add_left_right_image_flips=False,
-    verbose_stdout=False,
-    C=5,
-    detection_window_size=6400,
-    num_threads=None,
-):
+    images: Sequence[Image],
+    epsilon: float = 0.01,
+    add_left_right_image_flips: bool = False,
+    verbose_stdout: bool = False,
+    C: int = 5,
+    detection_window_size: int = 6400,
+    num_threads: int | None = None,
+) -> Any:
     r"""
     Train a dlib detector with the given list of images.
 

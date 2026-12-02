@@ -1,7 +1,10 @@
+from __future__ import annotations
+
+from collections.abc import Sequence
 from pathlib import Path
 
 from menpodetect.paths import models_dir_path
-from menpo.shape import bounding_box
+from menpo.shape import PointDirectedGraph, bounding_box
 
 
 # Paths to the OpenCV shipped with menpodetect
@@ -11,7 +14,7 @@ opencv_profile_face_path = Path(opencv_models_path, "haarcascade_profileface.xml
 opencv_eye_path = Path(opencv_models_path, "haarcascade_eye.xml")
 
 
-def pointgraph_from_rect(rect):
+def pointgraph_from_rect(rect: Sequence[float]) -> PointDirectedGraph:
     r"""
     Convert an opencv detection to a menpo.shape.PointDirectedGraph.
     This enforces a particular point ordering.

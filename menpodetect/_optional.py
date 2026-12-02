@@ -1,6 +1,10 @@
 """What menpodetect says when the library behind a detector (OpenCV, dlib) cannot be imported."""
 
+from __future__ import annotations
+
 import textwrap
+from collections.abc import Callable, Container
+from typing import NoReturn
 
 from menpo.base import MenpoMissingDependencyError
 
@@ -24,7 +28,13 @@ class MissingExtraError(MenpoMissingDependencyError):
         The error that was raised when it was imported.
     """
 
-    def __init__(self, extra, library, module, error=None):
+    def __init__(
+        self,
+        extra: str,
+        library: str,
+        module: str,
+        error: ImportError | None = None,
+    ) -> None:
         super(MissingExtraError, self).__init__(extra)
         not_installed = error is None or (
             isinstance(error, ModuleNotFoundError)
@@ -57,7 +67,9 @@ class MissingExtraError(MenpoMissingDependencyError):
         self.message = message
 
 
-def names_of_a_missing_library(error, names, module_name):
+def names_of_a_missing_library(
+    error: BaseException, names: Container[str], module_name: str
+) -> Callable[[str], NoReturn]:
     r"""
     A module ``__getattr__`` for a package whose names could not be imported
     because a library is missing. ``from package import name`` and ``package.name``
@@ -65,7 +77,7 @@ def names_of_a_missing_library(error, names, module_name):
     "cannot import name". Any other attribute is an `AttributeError`, as usual.
     """
 
-    def __getattr__(name):
+    def __getattr__(name: str) -> NoReturn:
         if name in names:
             raise error
         raise AttributeError(

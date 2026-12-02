@@ -1,6 +1,12 @@
-from __future__ import division
+from __future__ import annotations
+
 from functools import partial
 from pathlib import Path
+from typing import Any
+
+from menpo.image import Image
+from menpo.shape import PointDirectedGraph
+from numpy.typing import NDArray
 
 from menpodetect._optional import MissingExtraError
 
@@ -33,7 +39,7 @@ class _dlib_detect(object):
         If a path was provided and it does not exist.
     """
 
-    def __init__(self, model):
+    def __init__(self, model: Path | str | Any) -> None:
         if isinstance(model, str) or isinstance(model, Path):
             m_path = Path(model)
             if not Path(m_path).exists():
@@ -49,7 +55,9 @@ class _dlib_detect(object):
                 model = dlib.fhog_object_detector(str(m_path))
         self._dlib_model = model
 
-    def __call__(self, uint8_image, n_upscales=0):
+    def __call__(
+        self, uint8_image: NDArray[Any], n_upscales: int = 0
+    ) -> list[PointDirectedGraph]:
         r"""
         Perform a detection using the cached dlib detector.
 
@@ -81,17 +89,17 @@ class DlibDetector(object):
     a clean interface to expose the dlib arguments.
     """
 
-    def __init__(self, model):
+    def __init__(self, model: Path | str | Any) -> None:
         self._detector = _dlib_detect(model)
 
     def __call__(
         self,
-        image,
-        greyscale=False,
-        image_diagonal=None,
-        group_prefix="dlib",
-        n_upscales=0,
-    ):
+        image: Image,
+        greyscale: bool = False,
+        image_diagonal: float | None = None,
+        group_prefix: str = "dlib",
+        n_upscales: int = 0,
+    ) -> list[PointDirectedGraph]:
         r"""
         Perform a detection using the cached dlib detector.
 
@@ -131,7 +139,7 @@ class DlibDetector(object):
         )
 
 
-def load_dlib_frontal_face_detector():
+def load_dlib_frontal_face_detector() -> DlibDetector:
     r"""
     Load the dlib frontal face detector.
 

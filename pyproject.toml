@@ -25,7 +25,7 @@ Source = "https://github.com/menpo/menpodetect"
 Documentation = "https://menpodetect.readthedocs.io/en/stable/"
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-mock>=3", "ruff"]
+dev = ["pytest>=8", "pytest-mock>=3", "ruff", "mypy"]
 
 [tool.setuptools.packages.find]
 include = ["menpodetect*"]
@@ -49,3 +49,25 @@ extend-exclude = ["docs", "menpodetect/_version.py"]
 select = ["E9", "F"]
 # the package namespaces re-export names from __init__ files, some via star imports
 ignore = ["F401", "F403", "F405", "F841"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["menpodetect"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
+check_untyped_defs = true
+exclude = ["menpodetect/_version.py"]
+
+[[tool.mypy.overrides]]
+# menpo ships its types from 0.13 (py.typed); until then mypy is pointed at its source
+module = ["menpo", "menpo.*"]
+follow_untyped_imports = true
+
+[[tool.mypy.overrides]]
+# dlib ships no type stubs
+module = ["dlib", "dlib.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["menpodetect.tests.*"]
+disallow_untyped_defs = false

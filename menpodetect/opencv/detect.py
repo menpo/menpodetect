@@ -1,6 +1,14 @@
-from __future__ import division
+from __future__ import annotations
+
+from collections.abc import Sequence
 from functools import partial
 from pathlib import Path
+from typing import Any
+
+import numpy as np
+from menpo.image import Image
+from menpo.shape import PointDirectedGraph
+from numpy.typing import NDArray
 
 from menpodetect._optional import MissingExtraError
 
@@ -18,7 +26,7 @@ from .conversion import (
 )
 
 
-def _get_default_flags():
+def _get_default_flags() -> int:
     return cv2.CASCADE_SCALE_IMAGE
 
 
@@ -41,7 +49,7 @@ class _opencv_detect(object):
         If a path was provided and it does not exist.
     """
 
-    def __init__(self, model):
+    def __init__(self, model: Path | str | cv2.CascadeClassifier) -> None:
         if isinstance(model, (str, Path)):
             m_path = Path(model)
             if not Path(m_path).exists():
@@ -51,12 +59,12 @@ class _opencv_detect(object):
 
     def __call__(
         self,
-        uint8_image,
-        scale_factor=1.1,
-        min_neighbours=5,
-        min_size=(30, 30),
-        flags=None,
-    ):
+        uint8_image: NDArray[Any],
+        scale_factor: float = 1.1,
+        min_neighbours: int = 5,
+        min_size: tuple[int, int] = (30, 30),
+        flags: int | None = None,
+    ) -> list[PointDirectedGraph]:
         r"""
         Perform a detection using the cached opencv detector.
 
@@ -101,19 +109,19 @@ class OpenCVDetector(object):
     provides a clean interface to expose the opencv arguments.
     """
 
-    def __init__(self, model):
+    def __init__(self, model: Path | str | cv2.CascadeClassifier) -> None:
         self._detector = _opencv_detect(model)
 
     def __call__(
         self,
-        image,
-        image_diagonal=None,
-        group_prefix="opencv",
-        scale_factor=1.1,
-        min_neighbours=5,
-        min_size=(30, 30),
-        flags=None,
-    ):
+        image: Image,
+        image_diagonal: float | None = None,
+        group_prefix: str = "opencv",
+        scale_factor: float = 1.1,
+        min_neighbours: int = 5,
+        min_size: tuple[int, int] = (30, 30),
+        flags: int | None = None,
+    ) -> list[PointDirectedGraph]:
         r"""
         Perform a detection using the cached opencv detector.
 
@@ -167,7 +175,7 @@ class OpenCVDetector(object):
         )
 
 
-def load_opencv_frontal_face_detector():
+def load_opencv_frontal_face_detector() -> OpenCVDetector:
     r"""
     Load the opencv frontal face detector: haarcascade_frontalface_alt.xml
 
@@ -179,7 +187,7 @@ def load_opencv_frontal_face_detector():
     return OpenCVDetector(opencv_frontal_face_path)
 
 
-def load_opencv_profile_face_detector():
+def load_opencv_profile_face_detector() -> OpenCVDetector:
     r"""
     Load the opencv profile face detector: haarcascade_profileface.xml
 
@@ -191,7 +199,7 @@ def load_opencv_profile_face_detector():
     return OpenCVDetector(opencv_profile_face_path)
 
 
-def load_opencv_eye_detector():
+def load_opencv_eye_detector() -> OpenCVDetector:
     r"""
     Load the opencv eye detector: haarcascade_eye.xml
 

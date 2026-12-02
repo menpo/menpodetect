@@ -24,13 +24,18 @@ types of Menpo 0.13. ``detect`` and the detectors give back a ``list`` of ``Poin
 ``MissingExtraError`` and ``names_of_a_missing_library`` are typed. The ``from __future__ import division`` lines
 (Python 2) are gone.
 
+The package ships ``py.typed`` (`#30`_): mypy and other type checkers use its annotations in the code that
+uses it.
+
 Github Pull Requests
 ....................
+- `#30`_ Ship ``py.typed``, so that type checkers use the annotations (@patricksnape)
 - `#29`_ Annotate every function and check the types in CI (@patricksnape)
 - `#26`_ Say which extra to install when OpenCV or dlib cannot be imported (@patricksnape)
 
 .. _#26: https://github.com/menpo/menpodetect/pull/26
 .. _#29: https://github.com/menpo/menpodetect/pull/29
+.. _#30: https://github.com/menpo/menpodetect/pull/30
 
 0.7.1 (2026/11/19)
 ------------------

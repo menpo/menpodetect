@@ -31,7 +31,7 @@ dev = ["pytest>=8", "pytest-mock>=3", "ruff", "mypy"]
 include = ["menpodetect*"]
 
 [tool.setuptools.package-data]
-menpodetect = ["models/opencv/*.xml"]
+menpodetect = ["models/opencv/*.xml", "py.typed"]
 
 [tool.setuptools_scm]
 # The version comes from the vX.Y.Z git tag; the generated file replaces the old vendored miniver.

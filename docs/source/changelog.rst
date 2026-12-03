@@ -27,7 +27,8 @@ types of Menpo 0.13. ``detect`` and the detectors give back a ``list`` of ``Poin
 The package ships ``py.typed`` (`#30`_): mypy and other type checkers use its annotations in the code that
 uses it.
 
-**Python 3.11 or newer** (it was 3.10), as for Menpo 0.13. CI tests Python 3.11 and 3.15.
+**Python 3.11 or newer** (it was 3.10), as for Menpo 0.13. CI tests Python 3.11 and 3.15, and runs ``mypy``
+and ``ty`` (a second type checker) on each of them.
 
 Github Pull Requests
 ....................

@@ -25,7 +25,7 @@ Source = "https://github.com/menpo/menpodetect"
 Documentation = "https://menpodetect.readthedocs.io/en/stable/"
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-mock>=3", "ruff", "mypy"]
+dev = ["pytest>=8", "pytest-mock>=3", "ruff", "mypy", "ty"]
 
 [tool.setuptools.packages.find]
 include = ["menpodetect*"]
@@ -51,7 +51,7 @@ select = ["E9", "F"]
 ignore = ["F401", "F403", "F405", "F841"]
 
 [tool.mypy]
-python_version = "3.12"
+# no python_version: mypy checks against the Python it runs on, and CI runs it on every version we test
 files = ["menpodetect"]
 disallow_untyped_defs = true
 warn_unused_ignores = true
@@ -71,3 +71,11 @@ ignore_missing_imports = true
 [[tool.mypy.overrides]]
 module = ["menpodetect.tests.*"]
 disallow_untyped_defs = false
+
+[tool.ty.src]
+include = ["menpodetect"]
+exclude = ["menpodetect/_version.py"]
+
+[tool.ty.analysis]
+# dlib is an optional extra, built from source, so the type-checking jobs do not install it
+allowed-unresolved-imports = ["dlib", "dlib.**"]

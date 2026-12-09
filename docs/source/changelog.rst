@@ -27,18 +27,31 @@ types of Menpo 0.13. ``detect`` and the detectors give back a ``list`` of ``Poin
 The package ships ``py.typed`` (`#30`_): mypy and other type checkers use its annotations in the code that
 uses it.
 
-**Python 3.11 or newer** (it was 3.10), as for Menpo 0.13. CI tests Python 3.11 and 3.15, and runs ``mypy``
+**Python 3.11 or newer** (it was 3.10), as for Menpo 0.13 (`#31`_). CI tests Python 3.11 and 3.15, and runs ``mypy``
 and ``ty`` (a second type checker) on each of them.
+
+**Documentation.** The links go to the Menpo website's new address, https://menpo.github.io (`#27`_):
+``menpo.org`` no longer serves it. CI fails on any warning of the documentation build, and the unused
+``docs/generate_rst.py`` is deleted (`#33`_). Module-level imports are at the top of each file, which ``ruff``
+checks (`#32`_).
 
 Github Pull Requests
 ....................
+- `#33`_ CI fails on any docs warning; delete the unused docs/generate_rst.py (@patricksnape)
+- `#32`_ Enforce module-level imports at the top of the file (ruff E402) (@patricksnape)
+- `#31`_ Require Python 3.11; check types with ty and on every tested Python (@patricksnape)
 - `#30`_ Ship ``py.typed``, so that type checkers use the annotations (@patricksnape)
 - `#29`_ Annotate every function and check the types in CI (@patricksnape)
+- `#27`_ Point the links at menpo.github.io (@patricksnape)
 - `#26`_ Say which extra to install when OpenCV or dlib cannot be imported (@patricksnape)
 
 .. _#26: https://github.com/menpo/menpodetect/pull/26
+.. _#27: https://github.com/menpo/menpodetect/pull/27
 .. _#29: https://github.com/menpo/menpodetect/pull/29
 .. _#30: https://github.com/menpo/menpodetect/pull/30
+.. _#31: https://github.com/menpo/menpodetect/pull/31
+.. _#32: https://github.com/menpo/menpodetect/pull/32
+.. _#33: https://github.com/menpo/menpodetect/pull/33
 
 0.7.1 (2026/11/19)
 ------------------

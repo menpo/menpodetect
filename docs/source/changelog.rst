@@ -5,8 +5,11 @@ Changelog
 
 For releases before 0.7.0 see the `GitHub releases <https://github.com/menpo/menpodetect/releases>`_.
 
-0.7.2 (unreleased)
+0.7.2 (2026/12/10)
 -------------------
+
+**Upgrading from 0.7.1.** **Python 3.11 or newer** is required (it was 3.10)
+(`#31`_). Nothing else changes what your code does.
 
 **Fixed.** The error for a detector whose library is not installed told you to
 ``pip install opencv`` (not a PyPI name) or ``conda install dlib``, and was only
